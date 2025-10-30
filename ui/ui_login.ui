@@ -1,0 +1,865 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Dialog</class>
+ <widget class="QDialog" name="Dialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>909</width>
+    <height>771</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QFrame" name="frame_login">
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Raised</enum>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <item>
+       <widget class="QStackedWidget" name="stackedWidget">
+        <property name="layoutDirection">
+         <enum>Qt::LeftToRight</enum>
+        </property>
+        <property name="currentIndex">
+         <number>0</number>
+        </property>
+        <widget class="QWidget" name="page_login">
+         <property name="styleSheet">
+          <string notr="true">/* === FONDO PRINCIPAL === */
+QDialog, QWidget#page_login {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 #08192B,
+        stop: 0.5 #0F2743,
+        stop: 1 #17385D
+    );
+    font-family: 'Segoe UI', sans-serif;
+    color: #E9EEF6;
+}
+
+/* === FRAME PRINCIPAL DEL LOGIN === */
+QFrame#frame_login_login {
+    background-color: rgba(20, 40, 70, 180);  /* Alternativa para rgba con alpha */
+    border: 1px solid rgba(255, 255, 255, 30);
+    border-radius: 20px;
+    padding: 25px;
+    /* Efectos de sombra alternativos */
+    border-top: 2px solid rgba(255, 255, 255, 40);
+    border-left: 2px solid rgba(255, 255, 255, 40);
+    border-right: 1px solid rgba(0, 0, 0, 60);
+    border-bottom: 2px solid rgba(0, 0, 0, 80);
+}
+
+/* === ETIQUETAS === */
+QLabel#label_usuario,
+QLabel#label_password {
+    color: #C7D6EB;
+    font-weight: bold;  /* Cambiado de 600 a bold */
+    font-size: 13px;
+}
+
+/* === CAMPOS DE TEXTO (WHITESMOKE TRANSLÚCIDOS) === */
+QLineEdit#usuario_login,
+QLineEdit#password_login {
+    background-color: rgba(245, 245, 245, 40);  /* Alternativa para rgba */
+    border: 1px solid rgba(255, 255, 255, 60);
+    border-radius: 10px;
+    padding: 8px 12px;
+    color: #F2F6FB;
+    selection-background-color: #5AA0FF;
+    selection-color: white;
+    /* Efectos de borde para simular profundidad */
+    border-bottom: 2px solid rgba(0, 0, 0, 30);
+    border-right: 2px solid rgba(0, 0, 0, 30);
+}
+
+QLineEdit#usuario_login:focus,
+QLineEdit#password_login:focus {
+    background-color: rgba(245, 245, 245, 60);
+    border: 1px solid #6EB6FF;
+    border-bottom: 2px solid rgba(110, 182, 255, 150);
+    border-right: 2px solid rgba(110, 182, 255, 150);
+    color: white;
+}
+
+QLineEdit::placeholder {
+    color: rgba(220, 230, 245, 150);
+    font-style: italic;
+}
+
+/* === BOTÓN LOGIN === */
+QPushButton#boton_login {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #2E74FF,
+        stop: 1 #1E4ECC
+    );
+    color: white;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-weight: bold;
+    border: none;
+    /* Efectos de profundidad para el botón */
+    border-bottom: 3px solid rgba(0, 0, 0, 50);
+    border-right: 3px solid rgba(0, 0, 0, 50);
+}
+
+QPushButton#boton_login:hover {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #5EB8FF,   /* Azul cielo brillante */
+        stop: 1 #3C91FF
+    );
+    /* Efecto de brillo alternativo */
+    border: 1px solid rgba(94, 184, 255, 120);
+    border-top: 2px solid rgba(94, 184, 255, 100);
+    border-left: 2px solid rgba(94, 184, 255, 100);
+}
+
+QPushButton#boton_login:pressed {
+    background-color: #2766D8;
+    /* Efecto de presionado */
+    border-top: 2px solid rgba(0, 0, 0, 60);
+    border-left: 2px solid rgba(0, 0, 0, 60);
+    border-bottom: 1px solid rgba(0, 0, 0, 30);
+    border-right: 1px solid rgba(0, 0, 0, 30);
+}
+
+/* === ICONO DEL USUARIO === */
+QLabel#label_imagen {
+    border-radius: 60px;
+    background-color: transparent;
+    /* Agregar borde para mejor visibilidad */
+    border: 2px solid rgba(255, 255, 255, 30);
+}
+
+/* === FRAMES SECUNDARIOS === */
+QFrame#frame_imagen,
+QFrame#frame_boton {
+    background-color: transparent;
+}
+
+/* === ESTILOS ADICIONALES PARA MEJORAR LA APARIENCIA === */
+
+/* Efecto de tarjeta elevada para el frame principal */
+QFrame#frame_login_login {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 rgba(30, 50, 80, 200),
+        stop: 1 rgba(20, 40, 70, 200)
+    );
+}
+
+/* Mejora para los campos de texto en estado normal */
+QLineEdit#usuario_login:!focus,
+QLineEdit#password_login:!focus {
+    border: 1px solid rgba(255, 255, 255, 40);
+    border-bottom: 2px solid rgba(0, 0, 0, 40);
+    border-right: 2px solid rgba(0, 0, 0, 40);
+}
+</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_3" stretch="3,0,5,2">
+          <item>
+           <widget class="QFrame" name="frame_imagen">
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_4">
+             <item>
+              <widget class="QFrame" name="frame">
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QHBoxLayout" name="horizontalLayout_5">
+                <item>
+                 <spacer name="horizontalSpacer_7">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>690</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="boton_salir_login">
+                  <property name="text">
+                   <string>Salir</string>
+                  </property>
+                  <property name="icon">
+                   <iconset>
+                    <normaloff>../resources/imagenes/salir.png</normaloff>../resources/imagenes/salir.png</iconset>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_imagen">
+               <property name="text">
+                <string/>
+               </property>
+               <property name="pixmap">
+                <pixmap>../resources/imagenes/usuario.png</pixmap>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_error">
+            <property name="text">
+             <string/>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="frame_login_login">
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QGridLayout" name="gridLayout">
+             <item row="0" column="1" colspan="2">
+              <widget class="QLineEdit" name="usuario_login"/>
+             </item>
+             <item row="1" column="0" colspan="2">
+              <widget class="QLabel" name="label_password">
+               <property name="text">
+                <string>Contraseña:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="2">
+              <widget class="QLineEdit" name="password_login"/>
+             </item>
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_usuario">
+               <property name="text">
+                <string>Usuario:</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="frame_boton">
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout">
+             <item>
+              <spacer name="horizontalSpacer">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="boton_login">
+               <property name="minimumSize">
+                <size>
+                 <width>100</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>100</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>Login</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_2">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="page_error">
+         <property name="styleSheet">
+          <string notr="true">/* Estilo con gradientes rojos */
+#page_error {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #ff6b6b, stop:1 #ee5a52);
+}
+
+#frame_pagina_error {
+    background: white;
+    border-radius: 15px;
+    border: 2px solid #e74c3c;
+    padding: 20px;
+}
+
+#boton_regresar_error {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #e74c3c, stop:1 #c0392b);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-size: 11px;
+    font-weight: bold;
+    min-width: 90px;
+}
+
+#boton_regresar_error:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #c0392b, stop:1 #a93226);
+}</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_8">
+          <item>
+           <widget class="QFrame" name="frame_pagina_error">
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_10">
+             <item>
+              <widget class="QFrame" name="frame_imagen_error">
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QVBoxLayout" name="verticalLayout_9">
+                <item>
+                 <widget class="QLabel" name="label_imagen_error">
+                  <property name="text">
+                   <string/>
+                  </property>
+                  <property name="pixmap">
+                   <pixmap>../resources/imagenes/error.png</pixmap>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label">
+               <property name="font">
+                <font>
+                 <pointsize>15</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Error Usuario o Contraseña incorrectas</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="frame_boton_error">
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QHBoxLayout" name="horizontalLayout_4">
+                <item>
+                 <spacer name="horizontalSpacer_5">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="boton_regresar_error">
+                  <property name="minimumSize">
+                   <size>
+                    <width>130</width>
+                    <height>50</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>100</width>
+                    <height>50</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>Regresar</string>
+                  </property>
+                  <property name="icon">
+                   <iconset>
+                    <normaloff>../resources/imagenes/salir.png</normaloff>../resources/imagenes/salir.png</iconset>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="horizontalSpacer_6">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="page_menu">
+         <property name="styleSheet">
+          <string notr="true">/* === ESTILO GENERAL === */
+QMainWindow {
+    background-color: #f6f7fb;
+    color: #333333;
+    font-family: &quot;Segoe UI&quot;, &quot;Roboto&quot;, &quot;Open Sans&quot;, sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+}
+
+/* === FRAMES === */
+QFrame {
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #dddddd;
+}
+
+/* === BOTONES === */
+QPushButton {
+    background-color: #6C63FF;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background-color: #5751d9;
+}
+
+QPushButton:pressed {
+    background-color: #4b45c4;
+}
+
+/* === CAMPOS DE TEXTO === */
+QLineEdit {
+    background-color: #f2f2f5;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 6px 10px;
+    selection-background-color: #6C63FF;
+    selection-color: white;
+}
+
+QLineEdit:focus {
+    border: 1px solid #6C63FF;
+    background-color: #ffffff;
+}
+
+/* === COMBOBOX === */
+QComboBox {
+    background-color: #f2f2f5;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+
+QComboBox:hover {
+    border: 1px solid #6C63FF;
+}
+
+QComboBox::drop-down {
+    border: none;
+}
+
+/* === TABLAS === */
+QTableWidget {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    gridline-color: #e6e6e6;
+    selection-background-color: #6C63FF;
+    selection-color: #ffffff;
+}
+
+QHeaderView::section {
+    background-color: #6C63FF;
+    color: white;
+    padding: 6px;
+    border: none;
+    font-weight: bold;
+}
+
+/* === SCROLLBARS === */
+QScrollBar:vertical {
+    background: #f2f2f2;
+    width: 10px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical {
+    background: #6C63FF;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #5751d9;
+}
+
+/* === LABELS GENERALES === */
+QLabel {
+    color: #333333;
+    font-size: 15px;
+}
+
+/* === LABELS DE CATEGORÍAS (PRODUCTOS Y EMPLEADOS) === */
+QLabel#label_productos,
+QLabel#label_empleados {
+    background-color: #E9D5CF;    /* Fondo pastel */
+    color: #3E2F2B;              /* Texto oscuro */
+    border: 1px solid #CBB5AF;   /* Borde suave */
+    border-radius: 14px;         /* Bordes redondeados */
+    padding: 6px 12px;           /* Espaciado interno */
+    font-weight: bold;
+    qproperty-alignment: AlignCenter; /* Centrado de texto */
+}
+
+/* Efecto al pasar el cursor */
+QLabel#label_productos:hover,
+QLabel#label_empleados:hover {
+    background-color: #F3E2DD;   /* Un tono más claro */
+    border: 1px solid #BDA6A0;   /* Borde más notorio */
+}
+
+/* === CHECKBOX === */
+QCheckBox {
+    spacing: 6px;
+    font-size: 14px;
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid #cccccc;
+    background: white;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #6C63FF;
+    border: 1px solid #6C63FF;
+}
+
+/* === FONDO OSCURO CONTRASTE (PARA SECCIONES SECUNDARIAS) === */
+QWidget#fondo_oscuro {
+    background-color: #2f3136;
+    color: #f5f5f5;
+    border-radius: 10px;
+}
+</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_5" stretch="2,8">
+          <item>
+           <widget class="QFrame" name="frame_menutxt">
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_2">
+             <item>
+              <widget class="QLabel" name="label_menu">
+               <property name="text">
+                <string>Menu</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_4">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>362</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="boton_cerrar_sesion">
+               <property name="text">
+                <string>Cerrar Sesion</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="frame_opciones">
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_3">
+             <item>
+              <widget class="QFrame" name="frame_catalogo_productos">
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QVBoxLayout" name="verticalLayout_6">
+                <item>
+                 <widget class="QLabel" name="icon_empleados">
+                  <property name="text">
+                   <string/>
+                  </property>
+                  <property name="pixmap">
+                   <pixmap>../resources/imagenes/empleado.png</pixmap>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="verticalSpacer">
+                  <property name="orientation">
+                   <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>34</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QLabel" name="label_empleados">
+                  <property name="text">
+                   <string>Empleados</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="verticalSpacer_3">
+                  <property name="orientation">
+                   <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>87</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="boton_empleados">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>50</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>16777215</width>
+                    <height>50</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string/>
+                  </property>
+                  <property name="icon">
+                   <iconset>
+                    <normaloff>../resources/imagenes/cursor.png</normaloff>../resources/imagenes/cursor.png</iconset>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="frame_catalogo_empleados">
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QVBoxLayout" name="verticalLayout_7">
+                <item>
+                 <widget class="QLabel" name="icon_productos">
+                  <property name="text">
+                   <string/>
+                  </property>
+                  <property name="pixmap">
+                   <pixmap>../resources/imagenes/productos.png</pixmap>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="verticalSpacer_2">
+                  <property name="orientation">
+                   <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>34</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QLabel" name="label_productos">
+                  <property name="text">
+                   <string>Productos</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="verticalSpacer_4">
+                  <property name="orientation">
+                   <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>87</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="boton_prodductos">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>50</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>16777215</width>
+                    <height>50</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string/>
+                  </property>
+                  <property name="icon">
+                   <iconset>
+                    <normaloff>../resources/imagenes/cursor.png</normaloff>../resources/imagenes/cursor.png</iconset>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
